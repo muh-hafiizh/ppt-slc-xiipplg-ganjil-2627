@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Presentasi SL-C Kelas XII PPLG Semester Ganjil T.P 2026/2027</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17203a;--muted:#6a7390;--brand:#3b4cca;--brand2:#7a5cf0;--line:#e3e7f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-align:center;padding:64px 20px 88px}
+.tag{display:inline-block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(1.6rem,4.5vw,2.8rem);line-height:1.25;max-width:820px;margin:0 auto 14px}
+header p{opacity:.9}
+main{max-width:1080px;margin:-48px auto 60px;padding:0 20px}
+.tools{background:var(--card);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 28px rgba(30,40,100,.12)}
+.tools input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;outline:none}
+.tools input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,76,202,.15)}
+.count{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:.18s}
+a.card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 10px 24px rgba(59,76,202,.14)}
+.top{display:flex;gap:12px;align-items:center}
+.no{width:36px;height:36px;border-radius:10px;background:#eceffd;color:var(--brand);font-weight:700;display:grid;place-items:center;flex:none;font-size:.9rem}
+.name{font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.badge{padding:3px 10px;border-radius:99px;background:#eef0f7;color:var(--muted);font-weight:600}
+.badge.canva{background:#e6f7f5;color:#0a8f84}.badge.drive{background:#fff4dc;color:#a8740a}.badge.slides{background:#fff0d6;color:#b36b00}
+.open{color:var(--brand);font-weight:600}
+.card.off{opacity:.6;border-style:dashed}
+.card.off .open{color:var(--muted);font-weight:500}
+.empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">SMK Informatika Al-Irsyad Al-Islamiyyah Cirebon</span>
+  <h1>Link Presentasi SL-C Kelas XII PPLG Semester Ganjil T.P 2026/2027</h1>
+  <p>Klik kartu nama untuk membuka presentasi.</p>
+</header>
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari nama siswa..." autocomplete="off">
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Nama tidak ditemukan.</p>
+</main>
+<footer>&copy; PPLG SMK Informatika Al-Irsyad Al-Islamiyyah Cirebon</footer>
+<script>
+const DATA = [
+  {
+    "nama": "Abdullah Zahid Shahbal",
+    "link": "https://typit.in/tribe"
+  },
+  {
+    "nama": "Afifah Hana Zahra",
+    "link": "https://canva.link/6oi1xty6jsyoebe"
+  },
+  {
+    "nama": "Ahmad Al Harits",
+    "link": "https://canva.link/piu37racvqkslfn"
+  },
+  {
+    "nama": "Andika Kevin Leonar",
+    "link": ""
+  },
+  {
+    "nama": "Arestqi Arshad Muttaqi",
+    "link": "https://canva.link/ex9ty7l2e03scq1"
+  },
+  {
+    "nama": "Arip",
+    "link": "https://drive.google.com/drive/folders/1YDUuzhPLUbF35zM88FMtCbzY25l5Jece?usp=drive_link"
+  },
+  {
+    "nama": "Chintya Aura Berliany",
+    "link": "https://drive.google.com/file/d/1VgJQVyTdg_rrP_KM5yAk8tlZA5CACheJ/view?usp=drivesdk"
+  },
+  {
+    "nama": "Erlangga Sectio Hilmansyah",
+    "link": "https://canva.link/nktaajy42sueuwz"
+  },
+  {
+    "nama": "Farida Hilmi",
+    "link": "https://canva.link/fvf331hdydr3g86"
+  },
+  {
+    "nama": "Haris Atha Hibatullah",
+    "link": "https://sl1nk.com/eemyh7v"
+  },
+  {
+    "nama": "Irbadh As-Siribuny",
+    "link": "https://canva.link/ed8nludnwwhj997"
+  },
+  {
+    "nama": "Kenzie Rizqi Raditya",
+    "link": "https://canva.link/tlzpg35be4l9y2m"
+  },
+  {
+    "nama": "Kevan Mohammed Asghar",
+    "link": "https://canva.link/584ai4hvojy5nug"
+  },
+  {
+    "nama": "Muhammad Azzam Jawas",
+    "link": "https://canva.link/ctug9a2q2uecvz4"
+  },
+  {
+    "nama": "Muhammad Bintang Aulia",
+    "link": "https://canva.link/laqcqjd187qe6u7"
+  },
+  {
+    "nama": "Muhammad Nizar Al-Faiz",
+    "link": "https://bit.ly/4CWg3FD"
+  },
+  {
+    "nama": "Muhammad Ramadika Dwiyantama",
+    "link": "https://canva.link/ucmzhqn8f1ez5mh"
+  },
+  {
+    "nama": "Muhammad Reza Khairan",
+    "link": "https://canva.link/w9bksxfkxghcnqn"
+  },
+  {
+    "nama": "Muhammad Zalfa Al Fadhil",
+    "link": "https://canva.link/qku8v858b1w5rew"
+  },
+  {
+    "nama": "Nabhan Hajid",
+    "link": "https://canva.link/xtj4mi2c4fpkf5i"
+  },
+  {
+    "nama": "Nabil Satria Permana",
+    "link": "https://docs.google.com/presentation/d/1-sP2KiohEQ-Is4QFWPO1Ix7D_vBwfUNq/edit?usp=sharing&ouid=101490383019699711489&rtpof=true&sd=true"
+  },
+  {
+    "nama": "Nathan Panji Gemilang",
+    "link": "https://canva.link/fnak2sxxy1p7tgd"
+  },
+  {
+    "nama": "Nayla Quinsha Nabila",
+    "link": "https://canva.link/vik4oefuv6t2bz1"
+  },
+  {
+    "nama": "Nisa Mahirawarman",
+    "link": "https://canva.link/ns08qsurjc3b6sv"
+  },
+  {
+    "nama": "Nova Akbar Vivana",
+    "link": "https://canva.link/pj86mrb4duqoxnf"
+  },
+  {
+    "nama": "Sayidina Aqillah Barani Yusup",
+    "link": "https://canva.link/k6xq92rfrk6co8n"
+  },
+  {
+    "nama": "Senopati Firzatullah Barani Yusup",
+    "link": "https://canva.link/m0xon8e8a5uu93i"
+  },
+  {
+    "nama": "Syafiq",
+    "link": "https://www.canva.com/design/DAHdLzUiBJM/xRAJZI_C9UbvffDLMzm0CQ/edit"
+  }
+];
+
+function tipe(url){
+  if(!url) return ["Belum ada","" ];
+  if(/canva\./i.test(url)) return ["Canva","canva"];
+  if(/docs\.google\.com\/presentation/i.test(url)) return ["Google Slides","slides"];
+  if(/drive\.google\.com/i.test(url)) return ["Google Drive","drive"];
+  return ["Link",""];
+}
+const grid=document.getElementById("grid"),q=document.getElementById("q"),
+      count=document.getElementById("count"),empty=document.getElementById("empty");
+
+function render(){
+  const k=q.value.trim().toLowerCase();
+  grid.innerHTML="";
+  let n=0;
+  DATA.forEach((d,i)=>{
+    if(k && !d.nama.toLowerCase().includes(k)) return;
+    n++;
+    const [label,cls]=tipe(d.link);
+    const el=document.createElement(d.link?"a":"div");
+    el.className="card"+(d.link?"":" off");
+    if(d.link){el.href=d.link;el.target="_blank";el.rel="noopener noreferrer";}
+    const no=document.createElement("div");no.className="no";no.textContent=i+1;
+    const nm=document.createElement("div");nm.className="name";nm.textContent=d.nama;
+    const top=document.createElement("div");top.className="top";top.append(no,nm);
+    const foot=document.createElement("div");foot.className="foot";
+    const b=document.createElement("span");b.className="badge "+cls;b.textContent=label;
+    const o=document.createElement("span");o.className="open";o.textContent=d.link?"Buka \u2197":"Link belum dikumpulkan";
+    foot.append(b,o);
+    el.append(top,foot);
+    grid.appendChild(el);
+  });
+  count.textContent=n+" dari "+DATA.length+" siswa";
+  empty.style.display=n?"none":"block";
+}
+q.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
